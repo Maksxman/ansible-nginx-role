@@ -1,0 +1,22 @@
+#SPDX-License-Identifier: MIT-0
+---
+- name: nginx-install-run
+  apt:
+    name: "{{web_package}}"
+    state: present
+
+
+- name: nginx-copy-index
+  template:
+    src: /home/user24/ansible/nginx/roles/nginx/templates/index.html.j2
+    dest: "{{doc_root}}/index.html"
+    mode: '0644'
+  notify: index-changed
+
+
+
+- name: nginx-start
+  service:
+    name: "{{web_package}}"
+    state: started
+    enabled: yes

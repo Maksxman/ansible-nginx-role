@@ -1,0 +1,7 @@
+---
+- name: nginx
+  hosts: local
+  become: yes
+  roles: 
+    - nginx
+

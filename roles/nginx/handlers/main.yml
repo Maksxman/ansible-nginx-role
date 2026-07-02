@@ -1,0 +1,7 @@
+#SPDX-License-Identifier: MIT-0
+---
+# handlers file for roles/nginx
+- name: index-changed
+  service:
+    name: "{{web_package}}"
+    state: restarted

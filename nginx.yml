@@ -1,0 +1,37 @@
+---
+- name: nginx
+  hosts: local
+  become: yes
+  vars:
+    web_package: nginx
+    doc_root: /var/www/html
+    site_title: "Max's Ansible Server"
+  tasks:
+    - name: nginx-install-run
+      apt:
+        name: "{{web_package}}"
+        state: present
+
+
+    - name: nginx-copy-index
+      template:
+        src: /home/user24/ansible/nginx/templates/index.html.j2
+        dest: "{{doc_root}}/index.html"
+        mode: '0644'
+      notify: index-changed
+
+
+
+    - name: nginx-start
+      service:
+        name: "{{web_package}}"
+        state: started
+        enabled: yes
+
+
+
+  handlers:
+    - name: index-changed
+      service:
+        name: "{{web_package}}"
+        state: restarted

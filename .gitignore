@@ -1,0 +1,4 @@
+  *.retry
+  *.old
+  __pycache__/
+  .DS_Store
